@@ -1,5 +1,5 @@
 ---
-title: spec_compiler
+title: hard-sdd
 description: Research on a hard-specs workflow that turns requirements into isolated tests a coding agent cannot read or edit.
 ---
 
