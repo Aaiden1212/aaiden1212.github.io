@@ -31,10 +31,12 @@ flowchart TD
     V -- "LLM signal + ConsentDecision" --> A[ABC ANALYSIS<br/>event, thought, emotions 0-100, body, behaviour]
     A -- "LLM signal + AbcSummary extraction" --> R[RESTRUCTURING<br/>evidence for/against, alternative thought, re-rate]
     R -- "END_SESSION signal" --> E[Session closed, state cleared]
-    V & A & R -.-> L[Limits: 1h TTL, 15 msgs per stage]
+    V -.-> L[Limits: 1h TTL, 15 msgs per stage]
+    A -.-> L
+    R -.-> L
 ```
 
-## What I did personally
+## Engineering Highlights
 
 - Designed the session flow (validation, ABC, restructuring) and implemented it as an aiogram FSM.
 - Wrote the stage system prompts and the in-band signal protocol that lets the dialogue model end a stage.
@@ -44,7 +46,7 @@ flowchart TD
 
 ## Status
 
-Honest version: this is an early **private prototype**, Russian-only and Telegram-only, with the core logic tied to Telegram handlers. A **clean public repository is being prepared** as a rewrite. In it the core runs in a console and Telegram is a thin wrapper, the LLM layer goes through any OpenAI-compatible API, and several CBT techniques (thought check, downward arrow, venting, ABC restructuring) each live in their own module, sharing a safety layer. The link will appear here once it's public.
+Currently a private prototype, Russian-only and tightly coupled to Telegram handlers. A modular public rewrite is in progress: the core will run in a console with Telegram as a thin wrapper, the LLM layer will go through any OpenAI-compatible API, and several CBT techniques (thought check, downward arrow, venting, ABC restructuring) will each live in their own module, sharing a safety layer. The link will appear here once it's public.
 
 ## Stack
 
