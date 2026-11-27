@@ -19,10 +19,10 @@ The research frames pragmatic misinterpretation as an uncertainty estimation pro
 
 ## Proposed Architecture
 
-The core pipeline operates as a single-pass flow, taking a message draft, the sender's hidden intent, and the relationship context as inputs:
+The core pipeline takes a message draft, the sender's hidden intent, and the relationship context as inputs:
 
 1. **Simulation:** Generates $N$ independent recipient readings using probabilistic sampling and/or specific situational conditions (e.g., anxious, rushed), keeping the model strictly blinded to the sender's true intent.
-2. **Entropy Calculation:** Extracts the practical takeaway from each reading and groups identical interpretations to calculate a discrete semantic entropy score.
+2. **Entropy Calculation:** Extracts the practical takeaway from each reading and groups semantically equivalent interpretations to calculate a discrete semantic entropy score.
 3. **Diagnosis & Correction:** Evaluates how well the dominant takeaway aligns with the sender's original intent. If there is a gap in meaning or high ambiguity, the system proposes minimal, style-preserving edits to bridge it.
 
 ```mermaid
