@@ -1,61 +1,61 @@
 ---
 title: Weaver
-description: An LLM tool that shows, before a message is sent, how the recipient is likely to read it.
+description: An LLM pipeline that uses semantic entropy to quantify message ambiguity and proposes minimal, style-preserving edits.
 ---
+
+A human-calibrated research prototype that measures the gap between sender intent and recipient interpretation. It generates minimal edits to align the message with its goal while strictly preserving the author's voice.
 
 ## Problem
 
-People reliably overestimate how clearly their written messages come across: sarcasm, polite refusals and terse replies are often read very differently from what the sender meant. Weaver shows a sender, before they hit send, how the recipient is likely to read a message and where the intended meaning gets lost. It never rewrites the message for them and never sends anything.
+Authors consistently overestimate the clarity of their text messages due to the "illusion of transparency" (Gilovich et al., 1998) and text egocentrism (Kruger et al., 2005). Because senders "hear" their own intended tone, unintended ambiguity goes unnoticed. Conventional writing assistants evaluate text in a vacuum, ignoring relationship context and leaving the sender blind to how their underlying meaning will be decoded.
 
-## Approach & architecture
+## Approach
 
-The input is a draft, the author's explicit intent (meaning and tone), the recipient and their relationship to the author, and optional context. The pipeline:
+The research frames pragmatic misinterpretation as an uncertainty estimation problem. Rather than evaluating text in a vacuum, we can measure communication gaps by simulating how a message degrades across possible reader states, situational contexts, and relationship dynamics with the sender.
 
-1. **Simulated readings.** An LLM reads the draft as the recipient N times (10 by default), independently and *without* seeing the author's intent, plus one detailed recipient reading.
-2. **Clustering by an LLM judge.** A separate judge model groups the readings by the decision the reader takes and their attitude toward the sender (warm / neutral / cold).
-3. **Semantic entropy.** Entropy over the meaning clusters (after Farquhar et al., *Nature* 2024) measures how ambiguous the message is for this recipient. Token log-probabilities are kept for a likelihood-weighted variant.
-4. **Intent check.** Separate meaning and tone checks score each reading against the author's intent (entailment / neutral / contradiction for meaning, match or mismatch for tone), so the gap between "what I meant" and "how it lands" becomes a number.
-5. **Diagnosis and minimal edits.** The model names the causes of the gap and proposes two minimal edits in the author's own voice.
-6. **Re-check.** An edit is re-read and re-scored the same way. A good edit lowers entropy and raises intent match while changing as few words as possible.
+* **Entropy & Intent Evaluation:** By generating $N$ simulated interpretations of a draft and grouping them by practical takeaway, we quantify ambiguity using semantic entropy (Farquhar et al., 2024) and independently analyze the dominant meaning against the author's hidden intent.
+* **Human Validation:** A preregistered study evaluates whether the system's calculated entropy reliably correlates with actual human reader variance.
+* **Benchmarking:** To validate the architectural complexity, the system's signals are benchmarked against standard zero-shot LLM instructions and (exploratory) NLI-based baselines.
+
+## Proposed Architecture
+
+The core pipeline operates as a single-pass flow, taking a message draft, the sender's hidden intent, and the relationship context as inputs:
+
+1. **Simulation:** Generates $N$ independent recipient readings using probabilistic sampling and/or specific situational conditions (e.g., anxious, rushed), keeping the model strictly blinded to the sender's true intent.
+2. **Entropy Calculation:** Extracts the practical takeaway from each reading and groups identical interpretations to calculate a discrete semantic entropy score.
+3. **Diagnosis & Correction:** Evaluates how well the dominant takeaway aligns with the sender's original intent. If there is a gap in meaning or high ambiguity, the system proposes minimal, style-preserving edits to bridge it.
 
 ```mermaid
-flowchart TD
-    UI["Telegram bot / CLI"] --> IN["Draft + intent (meaning, tone)<br/>+ recipient and relationship + context"]
-    IN --> R1["Recipient reading (1, detailed)"]
-    IN --> RN["N independent readings<br/>intent hidden, logprobs kept"]
-    RN --> CL["LLM judge: cluster by<br/>decision + attitude"]
-    CL --> SE["Semantic entropy"]
-    RN --> AX["Intent check:<br/>meaning and tone vs. intent"]
-    R1 --> FX["Diagnosis + 2 minimal edits"]
-    SE --> FX
-    AX --> FX
-    FX --> RC["Re-check edit:<br/>new readings + scoring"]
-    RC --> UI
-    LLM[("OpenRouter:<br/>writer model + separate judge model")] -.-> R1
-    LLM -.-> RN
-    LLM -.-> CL
-    LLM -.-> AX
-    LLM -.-> FX
-    DB[("SQLite: recipients, history")] -.-> UI
+flowchart LR
+    subgraph Inputs
+        D[Message Draft]
+        C[Relationship Context]
+        I[Hidden Intent]
+    end
+
+    D & C --> S["1. Simulation<br/>(N blind reader rollouts)"]
+    S --> E["2. Entropy Calculation<br/>(Cluster & score ambiguity)"]
+    E & I --> F["3. Diagnosis & Correction<br/>(Verify intent & suggest minimal edits)"]
 ```
-
-Around the pipeline there is an evaluation harness: a CLI runs the method over a labelled message set, writes per-stage artifacts and a run manifest (models, parameters, seeds), and separately measures how stable the judge's clustering is across repeated runs.
-
-## What I did personally
-
-- Framed the problem through Weaver's three levels of communication (1949), Watzlawick's content vs. relationship levels and Grice's implicatures, and turned it into a measurable method: hidden-intent readings, semantic entropy, intent match, minimal edits with a re-check.
-- Designed the architecture and specs: a library with separate reading, judging, metrics and fixing steps behind one facade, plus a Telegram bot and CLI on top of it. The code was implemented with AI coding agents (Cursor) from my specs; I reviewed, refactored and tested it.
-- Built the evaluation harness: per-stage artifacts, run manifests and a judge-stability check.
-- Designed and preregistered a human-reader study on OSF: real people read the messages without knowing the sender's intent. I also built the survey infrastructure (Google Sheets + Apps Script) and did the manual reference clustering of reader interpretations.
 
 ## Status
 
-Working prototype (Telegram bot and CLI). The method is frozen for the first study wave. Wave 1 of the preregistered human-reader study is collecting responses until 30 November 2026, and results will be published after the analysis. Next: compare Weaver's predicted ambiguity and its edits against human readers, then write it up.
+**Active R&D / Wave 1 Data Collection.** The core simulation pipeline, evaluation harness, and experimental protocol are implemented and frozen at preregistration (OSF, November 22, 2026). Wave 1 human data collection is currently underway and closes on **November 30, 2026**, after which human response clustering, blind pipeline evaluation on the 42-message test set, and baseline benchmarking will be executed.
 
-## Stack
+## Human Study & Validation
 
-Python 3.12 · aiogram 3 (Telegram bot) · OpenAI Python SDK against OpenRouter · Pydantic v2 + pydantic-settings · SQLite (aiosqlite) · pytest + pytest-asyncio · ruff · mypy · uv · Google Sheets + Apps Script (human study)
+The system's signals are being validated against real readers in a preregistered study (OSF, embargoed until December 2026).
 
-## Links
+- **Messages:** 42 short chat messages elicited from 15 authors across everyday scenarios, each paired with the sender's intended meaning and tone. Seven per category: soft refusal, criticism, indirect request, and sarcasm (meant to be indirect), plus dry-neutral and direct messages as controls.
+- **Readers & Ground Truth:** Each message is evaluated by 8–10 readers blinded to the sender's intent (minimum 4 under the stopping rule; coverage of 4–7 ratings per item is pre-specified as exploratory). Human responses are first grouped into semantic clusters blindly, after which the author's intent and the system's 10 simulated readings are mapped onto those clusters without source labels.
+- **H1 (Ambiguity):** Messages with higher simulated semantic entropy receive more divergent human readings.
+- **H2 (Intent):** A higher intent-match score predicts a larger share of readers who decode the intended meaning. Meaning and tone are scored separately.
+- **Analysis:** One-sided Spearman correlation with permutation by author ($p < 0.05$, plus partial correlation controlling for message length) and preregistered sensitivity checks (excluding author-participants and `seen_prompt_before` pairs); AUROC for flagging misread messages ($y < 0.5$) is secondary.
+- **Baselines:** The sender's own estimate of how many out of 10 readers will understand, a length-plus-sentiment model, and a single LLM pass without sampling, compared against the system via preregistered paired bootstrap.
+- **Exploratory Analysis:** Pre-specified writer/judge comparisons (up to 7 configurations). Added after registration: within-category performance on the four indirect categories (excluding controls) and an NLI-based baseline on the same 42 messages.
 
-- [OSF preregistration](https://osf.io/rxucb) (registration opens Dec 15, 2026)
+## References
+
+- Farquhar, S., Kossen, J., Kuhn, L., & Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. *Nature*, 630(8017), 625–630. https://doi.org/10.1038/s41586-024-07421-0
+- Gilovich, T., Savitsky, K., & Medvec, V. H. (1998). The illusion of transparency: Biased assessments of others' ability to read one's emotional states. *Journal of Personality and Social Psychology*, 75(2), 332–346. https://doi.org/10.1037/0022-3514.75.2.332
+- Kruger, J., Epley, N., Parker, J., & Ng, Z.-W. (2005). Egocentrism over e-mail: Can we communicate as well as we think? *Journal of Personality and Social Psychology*, 89(6), 925–936. https://doi.org/10.1037/0022-3514.89.6.925
