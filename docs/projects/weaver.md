@@ -3,7 +3,7 @@ title: Weaver
 description: An LLM pipeline that uses semantic entropy to quantify message ambiguity and proposes minimal, style-preserving edits.
 ---
 
-A human-calibrated research prototype that measures the gap between sender intent and recipient interpretation. It generates minimal edits to align the message with its goal while strictly preserving the author's voice.
+A human-calibrated research prototype that measures the gap between sender intent and recipient interpretation. It generates minimal edits to align the message with its goal while strictly preserving the author's voice. The name refers to Warren Weaver, who framed meaning as a distinct problem in communication (Shannon & Weaver, 1949).
 
 ## Problem
 
@@ -56,6 +56,7 @@ The system's signals are being validated against real readers in a preregistered
 
 ## References
 
-- Farquhar, S., Kossen, J., Kuhn, L., & Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. *Nature*, 630(8017), 625–630. https://doi.org/10.1038/s41586-024-07421-0
-- Gilovich, T., Savitsky, K., & Medvec, V. H. (1998). The illusion of transparency: Biased assessments of others' ability to read one's emotional states. *Journal of Personality and Social Psychology*, 75(2), 332–346. https://doi.org/10.1037/0022-3514.75.2.332
-- Kruger, J., Epley, N., Parker, J., & Ng, Z.-W. (2005). Egocentrism over e-mail: Can we communicate as well as we think? *Journal of Personality and Social Psychology*, 89(6), 925–936. https://doi.org/10.1037/0022-3514.89.6.925
+- Farquhar, S., Kossen, J., Kuhn, L., & Gal, Y. (2024). [Detecting hallucinations in large language models using semantic entropy](https://doi.org/10.1038/s41586-024-07421-0). *Nature*, 630(8017), 625–630.
+- Gilovich, T., Savitsky, K., & Medvec, V. H. (1998). [The illusion of transparency: Biased assessments of others' ability to read one's emotional states](https://doi.org/10.1037/0022-3514.75.2.332). *Journal of Personality and Social Psychology*, 75(2), 332–346.
+- Kruger, J., Epley, N., Parker, J., & Ng, Z.-W. (2005). [Egocentrism over e-mail: Can we communicate as well as we think?](https://doi.org/10.1037/0022-3514.89.6.925) *Journal of Personality and Social Psychology*, 89(6), 925–936.
+- Shannon, C. E., & Weaver, W. (1949). [*The Mathematical Theory of Communication*](https://openlibrary.org/works/OL2296213W). University of Illinois Press.
