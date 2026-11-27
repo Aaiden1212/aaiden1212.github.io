@@ -6,7 +6,7 @@ description: AI Engineer (Agentic Systems / RAG / Evaluation)
 
 **AI Engineer (Agentic Systems / RAG / Evaluation)**  
 Remote · UTC+3 (Europe/EMEA)  
-[LinkedIn](https://linkedin.com/in/alexander-evdokimov-ai) · [Telegram](https://t.me/snakerzr) · [Habr](https://habr.com/ru/articles/1059564/) · [GitHub](https://github.com/snakerzr)
+[LinkedIn](https://linkedin.com/in/alexander-evdokimov-ai) · [Telegram](https://t.me/snakerzr) · [GitHub](https://github.com/snakerzr)
 
 ## Summary
 
