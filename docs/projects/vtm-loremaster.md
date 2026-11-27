@@ -34,7 +34,7 @@ flowchart TD
 * **Fact Compression:** Each expert distills raw documents into deduplicated atomic facts (`ExtractedFacts`) on the blackboard. Raw text never reaches the `Router` or `Synthesizer`.
 * **Multi-Stage Hybrid RAG Baseline:** Structure-aware Markdown chunking (`h1`–`h3`, 2,000 chars, 250 overlap) → `multilingual-e5-small` (`query:`/`passage:` prefixes) + `BM25Okapi` → Reciprocal Rank Fusion (`k=60`) → `ms-marco-MiniLM-L-6-v2` reranking to top-6 chunks.
 
-## Benchmark Results (`vtm_loremaster_eval_v2`)
+## Benchmark Results
 
 Run on **12 August 2026** across 40 English questions (101 checklist facts). Both systems used `google/gemini-3.1-flash-lite-preview` (`T=0.0`) for generation and LLM-as-a-judge fact recall.
 
