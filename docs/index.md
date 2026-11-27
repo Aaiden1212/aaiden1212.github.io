@@ -14,15 +14,15 @@ AI Engineer with 3+ years of experience in applied ML/AI, including production L
 
 ## Projects
 
-- [VTM Loremaster](projects/vtm-loremaster.md) — A multi-agent LangGraph system featuring rigorous Langfuse evaluation to compare agentic generation against baseline RAG.
-- [Weaver](projects/weaver.md) — An LLM tool that shows, before a message is sent, how the recipient is likely to read it.
+- [Weaver](projects/weaver.md) — A research prototype that uses semantic entropy to quantify message ambiguity and proposes minimal, style-preserving edits.
+- [VTM Loremaster](projects/vtm-loremaster.md) — An architectural case study and LangGraph prototype benchmarking blackboard multi-agent navigation against multi-stage Hybrid RAG on cross-domain QA.
 - [spec_compiler](projects/spec-compiler.md) — Researching a hard-specs workflow to prevent LLM coding agent overfitting.
 - [Clear Head Bot](projects/clear-head-bot.md) — An FSM-based LLM CBT self-help bot with a fail-closed pre-generation moderation filter.
 - [Channel Sense](projects/channel-sense.md) — Processed 67k+ snapshots in a 38-day pilot utilizing automated LLM labeling and MTProto.
 
 ## Production experience
 
-**Evotor** (Lead Developer, LLM / RAG, Mar 2024 — Apr 2025): Developed the core logic and personalization API for a production LLM support assistant handling thousands of daily requests via internal vLLM endpoints.
+**Evotor** (AI Engineer, LLM / RAG, Mar 2024 — Apr 2025): Developed the core logic and personalization API for a production LLM support assistant handling thousands of daily requests via internal vLLM endpoints.
 
 **CloudFactory** (Data Scientist, Oct 2023 — Mar 2024): Implemented LLM-driven pipelines to extract and normalize structured financial data from diverse unstructured sources (PDFs, Excel, images).
 
