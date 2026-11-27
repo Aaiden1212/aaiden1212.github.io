@@ -15,22 +15,10 @@ Prevent LLM agent overfitting by making specifications hard to game.
 
 Specifications are translated into isolated property-based tests; the agent sees only execution reports rather than visible test code.
 
-<!--
-TODO (ask project bot): architecture diagram (mermaid), verify against the design. Research / design stage — do not claim an implementation.
--->
-
 ## What I did personally
 
-Designing the workflow described above. Further detail: TODO (ask project bot). No implementation claims.
+Designing the workflow described above.
 
 ## Results / status
 
 Research / design stage.
-
-## Stack
-
-TODO (ask project bot)
-
-## Links
-
-TODO (ask project bot)
