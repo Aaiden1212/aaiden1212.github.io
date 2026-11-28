@@ -13,10 +13,10 @@ The motivation comes from three gaps documented across recent verification and a
 
 
 !!! warning "Full formal verification is too heavy for everyday code"
-  ??? info "High cost and effort"
-    Even with multi-agent help, [AlphaProof Code](https://deepmind.google/blog/introducing-alphaproof-code/) took five people four weeks and ~6.5M lines of Lean proofs to verify key security properties of libsignal (on top of trusted specs and AArch64 semantics). Historically, seL4 (as of 2009) needed ~23 lines of proof per line of C for functional correctness; [Martin Kleppmann](https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html) predicts that as AI makes proofs cheap, writing correct specs becomes the bottleneck.
-  ??? info "Brittleness and vacuous specs" 
-    [Verina](https://arxiv.org/abs/2505.23135) shows proof generation remains brittle on standalone Lean tasks (OpenAI o3: 4.9% in one trial per task), and [Vero](https://arxiv.org/abs/2608.13522) shows it drops further on multi-module repositories (at most 27 of 43 solved). Worse, [Verified but Vacuous](https://arxiv.org/abs/2611.05590) demonstrates that formal verifiers can still accept trivial or under-specified contracts.
+    ??? info "High cost and effort"
+        Even with multi-agent help, [AlphaProof Code](https://deepmind.google/blog/introducing-alphaproof-code/) took five people four weeks and ~6.5M lines of Lean proofs to verify key security properties of libsignal (on top of trusted specs and AArch64 semantics). Historically, seL4 (as of 2009) needed ~23 lines of proof per line of C for functional correctness; [Martin Kleppmann](https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html) predicts that as AI makes proofs cheap, writing correct specs becomes the bottleneck.
+    ??? info "Brittleness and vacuous specs" 
+        [Verina](https://arxiv.org/abs/2505.23135) shows proof generation remains brittle on standalone Lean tasks (OpenAI o3: 4.9% in one trial per task), and [Vero](https://arxiv.org/abs/2608.13522) shows it drops further on multi-module repositories (at most 27 of 43 solved). Worse, [Verified but Vacuous](https://arxiv.org/abs/2611.05590) demonstrates that formal verifiers can still accept trivial or under-specified contracts.
 
 
 
