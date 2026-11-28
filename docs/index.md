@@ -16,7 +16,7 @@ AI Engineer with 3+ years of experience in applied ML/AI, including production L
 
 - [Weaver](projects/weaver.md) — A research prototype that uses semantic entropy to quantify message ambiguity and proposes minimal, style-preserving edits.
 - [VTM Loremaster](projects/vtm-loremaster.md) — An architectural case study and LangGraph prototype benchmarking blackboard multi-agent navigation against multi-stage Hybrid RAG on cross-domain QA.
-- [Hard SDD](projects/hard-sdd.md) — Researching a hard-specs workflow to prevent LLM coding agent overfitting.
+- [Hard SDD](projects/hard-sdd.md) (in progress) — Turns messy design docs into human-audited specs and hidden property-based checks agents can't read or edit. Structured failure reports steer fixes without test-gaming; a deterministic checker—not the model—decides "done."
 - [Clear Head Bot](projects/clear-head-bot.md) — An FSM-based LLM CBT self-help bot with a fail-closed pre-generation moderation filter.
 - [Channel Sense](projects/channel-sense.md) — Processed 67k+ snapshots in a 38-day pilot utilizing automated LLM labeling and MTProto.
 
