@@ -16,8 +16,8 @@ projects/_template.md
 nav = [
   { "Home" = "index.md" },
   { "Projects" = [
-    { "VTM Loremaster" = "projects/vtm-loremaster.md" },
     { "Weaver" = "projects/weaver.md" },
+    { "VTM Loremaster" = "projects/vtm-loremaster.md" },
     { "Hard SDD" = "projects/hard-sdd.md" },
     { "Clear Head Bot" = "projects/clear-head-bot.md" },
     { "Channel Sense" = "projects/channel-sense.md" },
